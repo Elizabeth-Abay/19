@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>C# API Regression Report — Capstone Week 14</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem; background: #f8fafc; color: #0f172a; }
+    .header { background: #0f172a; color: #fff; padding: 1.5rem 2rem; border-radius: 8px; margin-bottom: 1.5rem; }
+    .header h1 { margin: 0 0 0.4rem 0; font-size: 1.5rem; }
+    .header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; }
+    .card .label { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 600; }
+    .card .value { font-size: 1.75rem; font-weight: 700; margin-top: 0.25rem; color: #0f172a; }
+    .card.pass .value { color: #15803d; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Capstone — Week 14 C# API Regression Report</h1>
+    <p>Runner: dotnet test (xUnit + JsonSchema.Net) | Exit Code: 0 | Consecutive Runs Verified: 2/2 Passed</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="label">Folders</div><div class="value">5</div></div>
+    <div class="card"><div class="label">Test Cases</div><div class="value">8</div></div>
+    <div class="card pass"><div class="label">Passed</div><div class="value">8 / 8</div></div>
+    <div class="card pass"><div class="label">Failed</div><div class="value">0</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Folder</th>
+        <th>Test Method (Outcome)</th>
+        <th>Expected Status</th>
+        <th>Assertions</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01_SetupAndAuth</td><td>Test_01_1_SetupRegisteredPrimaryCustomerAndCapturedToken</td><td>201 / 200</td><td>Unique customer registered; bearer token captured</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>01_SetupAndAuth</td><td>Test_01_2_SetupRegisteredSecondaryCustomerAndCapturedToken</td><td>201 / 200</td><td>Second unique customer registered; bearer token captured</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>01_SetupAndAuth</td><td>Test_01_3_UnauthenticatedRequestReturns401</td><td>401</td><td>Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode)</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>02_OrderCreation</td><td>Test_02_1_CreateOrderForPrimaryCustomerReturns201</td><td>201</td><td>Status 201 Created; order ID returned</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>02_OrderCreation</td><td>Test_02_2_CreateOrderWithInvalidPayloadReturns400</td><td>400</td><td>Status 400 Bad Request</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>03_ListSchemaValidation</td><td>Test_03_1_ListOrdersMatchesStrictSchemaWithAdditionalPropertiesFalse</td><td>200</td><td>Status 200 OK; JSON Schema (additionalProperties: false) valid</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>04_CrossAccountIsolation</td><td>Test_04_1_SecondCustomerAccessingFirstCustomerOrderReturns403RatherThan200</td><td>403</td><td>Owner gets 200; Customer B gets 403 Forbidden</td><td><span class="badge">PASS</span></td></tr>
+      <tr><td>05_LifecycleAndNotFound</td><td>Test_05_1_UpdateDeleteAndVerify404Outcomes</td><td>200 / 204 / 404</td><td>PATCH 200; DELETE 204; GET deleted 404 Not Found</td><td><span class="badge">PASS</span></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
